@@ -1,5 +1,137 @@
-<!doctype html><html lang="en"><head><title>Services | Identity Studio</title><meta name="description" content="Professional and personal media, professional profiles, photo shoots and look consulting from Identity Studio."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="images/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap"><a href="index.html"><img src="images/logo.png" alt="Identity Studio"></a><nav aria-label="Main"><a href="index.html" >Home</a><a href="services.html" aria-current="page">Services</a><a href="index.html#approach">Approach</a><a href="index.html#contact">Contact</a><a class="btn" href="https://instagram.com/identity.studio.in">Start your story</a></nav></div></header>
-<main><section class="hero"><div class="wrap"><h1>What we do for <em>your name.</em></h1><p>Pick a service to see what it covers.</p></div></section>
-<section><div class="wrap svc"><div role="tablist" aria-label="Services" aria-orientation="vertical" id="tabs"></div><div id="panel" role="tabpanel" aria-live="polite"></div></div></section></main>
-<footer><div class="wrap"><div><strong style="font-family:Bricolage Grotesque;font-size:1.6rem">Identity Studio</strong><br>Be unmistakable.</div><div><a href="https://www.identitystudio.in">www.identitystudio.in</a><br><a href="https://instagram.com/identity.studio.in">@identity.studio.in</a></div><div>© 2026 Identity Studio</div></div></footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Services | Identity Studio</title>
+  <meta name="description" content="Professional and personal media, professional profiles, photo shoots and look consulting from Identity Studio.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html"><img src="logo.png" alt="Identity Studio"></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="btn" href="https://instagram.com/identity.studio.in">Start your story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>What we do for <em>your name.</em></h1>
+        <p>Pick a service to see what it covers.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap svc">
+        <div role="tablist" aria-label="Services" aria-orientation="vertical" id="tabs"></div>
+        <div id="panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <strong style="font-family:Bricolage Grotesque;font-size:1.6rem">Identity Studio</strong><br>
+        Be unmistakable.
+      </div>
+      <div>
+        <a href="https://www.identitystudio.in">www.identitystudio.in</a><br>
+        <a href="https://instagram.com/identity.studio.in">@identity.studio.in</a>
+      </div>
+      <div>© 2026 Identity Studio</div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES = [
+      {
+        title: "Professional Media",
+        intro: "High-impact visual and written assets built to position you credibly across press, speaking stages, and leadership platforms.",
+        points: [
+          "Executive portraits, keynote visuals, and media kits",
+          "Editorial-grade brand storytelling and press features",
+          "Consistent visual language across all public appearances"
+        ]
+      },
+      {
+        title: "Personal Media",
+        intro: "Authentic, curated content that captures your voice, personality, and everyday presence without feeling staged.",
+        points: [
+          "Personal brand reels, short-form video, and candid stills",
+          "Story-driven social content tailored to your audience",
+          "Creative direction from concept through final edit"
+        ]
+      },
+      {
+        title: "Professional Profiles",
+        intro: "Complete profile positioning for LinkedIn, speaker bios, founder pages, and board introductions.",
+        points: [
+          "Headline, bio, and narrative rewrite for clarity and authority",
+          "Profile photography aligned with your industry and goals",
+          "Cohesive banner, highlights, and featured work layout"
+        ]
+      },
+      {
+        title: "Photo Shoots",
+        intro: "Guided studio and on-location photography sessions designed around natural expression and sharp composition.",
+        points: [
+          "Pre-shoot moodboard, location scouting, and lighting plan",
+          "On-set posing and expression coaching",
+          "High-resolution retouched gallery ready for web and print"
+        ]
+      },
+      {
+        title: "Look Consulting",
+        intro: "Wardrobe, grooming, and styling direction so how you show up matches where you are headed.",
+        points: [
+          "Color palette, fit, and outfit curation for shoots and events",
+          "Capsule wardrobe recommendations for effortless daily presence",
+          "Hair, grooming, and accessory styling guidance"
+        ]
+      }
+    ];
+
+    const tabsEl = document.getElementById("tabs");
+    const panelEl = document.getElementById("panel");
+
+    function renderService(index) {
+      const item = SERVICES[index];
+      tabsEl.querySelectorAll("button").forEach((btn, i) => {
+        const active = i === index;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.classList.toggle("active", active);
+      });
+      panelEl.innerHTML = `
+        <h2>${item.title}</h2>
+        <p>${item.intro}</p>
+        <ul>${item.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+      `;
+    }
+
+    SERVICES.forEach((svc, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.textContent = svc.title;
+      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      btn.addEventListener("click", () => renderService(i));
+      tabsEl.appendChild(btn);
+    });
+
+    renderService(0);
+  </script>
+</body>
+</html>
